@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Data files -- never commit raw exports
+*.xlsx
+*.csv
+data/
+sql_chunks/
+
+# Cursor internal
+.cursor/projects/
