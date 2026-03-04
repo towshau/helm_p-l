@@ -5,7 +5,36 @@ description: Process monthly Scendar payroll hours or accounting statement uploa
 
 # Monthly Data Import
 
+Repository: `https://github.com/towshau/helm_p-l`
+
 Handles two import types: **payroll hours** and **accounting (P&L) transactions**.
+
+## Step 0 -- Ensure the Repo is Available
+
+The loader scripts live in the `helm_p-l` repo. Before running anything:
+
+1. Check if the repo is already cloned locally:
+   ```bash
+   HELM_DIR="$HOME/helm_p-l"
+   if [ ! -d "$HELM_DIR" ]; then
+     git clone https://github.com/towshau/helm_p-l.git "$HELM_DIR"
+   else
+     cd "$HELM_DIR" && git pull
+   fi
+   ```
+
+2. Install dependencies (if not already done):
+   ```bash
+   cd "$HELM_DIR" && pip install -r requirements.txt
+   ```
+
+3. Verify environment variables are set:
+   - `SUPABASE_URL` -- the Supabase project URL
+   - `SUPABASE_SERVICE_ROLE_KEY` -- the service role key (not anon key)
+
+   If not set, prompt the user to export them or create a `.env` file.
+
+All script paths below are relative to `$HELM_DIR`.
 
 ## Step 1 -- Identify the Import Type
 
@@ -55,30 +84,30 @@ Only proceed if the user confirms.
 
 ## Step 4 -- Run the Loader
 
-Ensure the working directory is the project root.
+Run from the repo directory (`$HELM_DIR`).
 
 **Payroll:**
 ```bash
-python scripts/load_payroll_hrs.py <path_to_csv>
+cd "$HELM_DIR" && python scripts/load_payroll_hrs.py <path_to_csv>
 ```
 
 **Accounting (Excel -- primary):**
 ```bash
-python scripts/load_fin_pandl.py <gsp.xlsx> <l2.xlsx> [l3.xlsx]
+cd "$HELM_DIR" && python scripts/load_fin_pandl.py <gsp.xlsx> <l2.xlsx> [l3.xlsx]
 ```
 Files can be in any order; entity is auto-detected from workbook header.
 
 **Accounting (CSV -- fallback):**
 ```bash
-python scripts/load_fin_pandl.py <directory_of_csvs/>
+cd "$HELM_DIR" && python scripts/load_fin_pandl.py <directory_of_csvs/>
 # or
-python scripts/load_fin_pandl.py <file1.csv> <file2.csv> ...
+cd "$HELM_DIR" && python scripts/load_fin_pandl.py <file1.csv> <file2.csv> ...
 ```
 Category is extracted from filename. Files ending in `_stacked` are auto-skipped.
 
 **Dry run** (parse only, no insert):
 ```bash
-python scripts/load_fin_pandl.py --dry-run <files...>
+cd "$HELM_DIR" && python scripts/load_fin_pandl.py --dry-run <files...>
 ```
 
 ## Step 5 -- Report Results

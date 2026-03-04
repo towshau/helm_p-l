@@ -177,6 +177,27 @@ The P&L loader automatically derives these fields:
 
 ---
 
+## Using the Cursor Skill (Any Device)
+
+The repo includes a Cursor Skill that automates the entire import workflow -- just say "import payroll" or "import account transactions" and the agent handles detection, dedup checks, and script execution.
+
+**The skill is bundled in the repo** at `.cursor/skills/monthly-import/SKILL.md` and activates automatically when the repo is your open workspace.
+
+**To use it from any workspace on any device**, install it as a personal skill:
+
+```bash
+# Clone the repo (if not already done)
+git clone https://github.com/towshau/helm_p-l.git ~/helm_p-l
+
+# Install the skill as a personal Cursor skill
+mkdir -p ~/.cursor/skills/monthly-import
+cp ~/helm_p-l/.cursor/skills/monthly-import/SKILL.md ~/.cursor/skills/monthly-import/SKILL.md
+```
+
+After this, the agent will recognise payroll/accounting uploads in any Cursor workspace on that machine. The skill tells the agent to clone/pull the repo automatically if needed.
+
+---
+
 ## File Structure
 
 ```
